@@ -1,10 +1,12 @@
 import {
   Bell,
+  BookOpen,
   BellOff,
   CheckCircle2,
   Languages,
   Monitor,
   Moon,
+  Scale,
   Sun,
   X,
 } from 'lucide-react';
@@ -20,6 +22,7 @@ interface Props {
   language: Language;
   themeMode: ThemeMode;
   activeStructure: DataStructureId;
+  activeView: 'learning' | 'comparison';
   elementCount: number;
   activeComplexity: string;
   quizScores: Record<DataStructureId, number>;
@@ -29,6 +32,7 @@ interface Props {
   isOpenMobile: boolean;
   onCloseMobile: () => void;
   onSelectStructure: (id: DataStructureId) => void;
+  onSelectView: (view: 'learning' | 'comparison') => void;
   onChangeLanguage: (lang: Language) => void;
   onChangeTheme: (mode: ThemeMode) => void;
   onToggleBrowserNotifications: () => void;
@@ -39,6 +43,7 @@ export function DashboardSidebar({
   language,
   themeMode,
   activeStructure,
+  activeView,
   elementCount,
   activeComplexity,
   quizScores,
@@ -48,6 +53,7 @@ export function DashboardSidebar({
   isOpenMobile,
   onCloseMobile,
   onSelectStructure,
+  onSelectView,
   onChangeLanguage,
   onChangeTheme,
   onToggleBrowserNotifications,
@@ -103,6 +109,35 @@ export function DashboardSidebar({
               </div>
             </div>
           </div>
+        </div>
+
+        {/* Main workspace navigation */}
+        <div>
+          <div className="text-xs font-medium text-slate-500 dark:text-slate-400 mb-2">
+            {language === 'id' ? 'Workspace' : 'Workspace'}
+          </div>
+          <nav className="space-y-1">
+            <button
+              type="button"
+              onClick={() => { onSelectView('learning'); onCloseMobile(); }}
+              className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm transition-colors cursor-pointer ${activeView === 'learning'
+                ? 'bg-[#ECFCCB] text-[#1A2E05] font-semibold dark:bg-[#1A2414] dark:text-[#C8FF4C]'
+                : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/[0.05]'}`}
+            >
+              <BookOpen className="w-4 h-4" />
+              {language === 'id' ? 'Pembelajaran & Simulasi' : 'Learning & Simulators'}
+            </button>
+            <button
+              type="button"
+              onClick={() => { onSelectView('comparison'); onCloseMobile(); }}
+              className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm transition-colors cursor-pointer ${activeView === 'comparison'
+                ? 'bg-[#ECFCCB] text-[#1A2E05] font-semibold dark:bg-[#1A2414] dark:text-[#C8FF4C]'
+                : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/[0.05]'}`}
+            >
+              <Scale className="w-4 h-4" />
+              {language === 'id' ? 'Komparasi Struktur' : 'Compare Structures'}
+            </button>
+          </nav>
         </div>
 
         {/* Topic Navigation */}
