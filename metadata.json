@@ -1,0 +1,6 @@
+{
+  "name": "StructLab — Visualisasi Struktur Data",
+  "description": "Platform pembelajaran interaktif struktur data dengan animasi real-time, kanvas zoom, pseudocode sinkron, analisis Big-O, dan kuis pemula.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
