@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ArrowDownUp, ArrowRight, Info, Search } from 'lucide-react';
 import { COMPARISONS, COMPARISON_TABS, STRUCTURE_LABELS, type ComparisonOperation } from '../data/comparisons';
+import type { Language } from '../types/simulation';
 
 interface Props {
   language: Language;
