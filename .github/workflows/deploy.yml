@@ -31,6 +31,8 @@ jobs:
           else
             npm install
           fi
+      - name: TypeScript check
+        run: npm run lint
       - name: Build
         run: npm run build
       - name: Upload artifact
