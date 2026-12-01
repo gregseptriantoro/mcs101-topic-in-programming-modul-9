@@ -25,6 +25,32 @@ Platform pembelajaran pemrograman interaktif untuk membantu mahasiswa dan pemula
 
 ---
 
+## Penjelasan WHY & Komparasi Struktur Data
+
+Setiap struktur data dilengkapi materi bilingual yang membahas:
+
+- **What is it?** — Definisi dan cara kerja ringkas.
+- **Why does it matter?** — Alasan struktur tersebut dibutuhkan dan masalah yang dibantu untuk diselesaikan.
+- **When should it be used?** — Pola kebutuhan yang cocok.
+- **Real-world examples** — Contoh penerapan.
+- **Trade-offs** — Keunggulan dan hal yang perlu dipertimbangkan.
+
+Menu **Compare Structures / Komparasi Struktur** membandingkan enam struktur data berdasarkan operasi **Add, Delete, Insert, dan Search**, termasuk operasi native, average time complexity, worst-case complexity, serta catatan asumsi implementasi.
+
+### Catatan membaca tabel komparasi
+
+Kompleksitas bukan angka yang berdiri sendiri. Hasilnya bergantung pada representasi dan kondisi struktur data:
+
+- Array append: O(1) amortized, dengan worst case O(n) ketika kapasitas perlu diperbesar.
+- Linked List append: tabel mengasumsikan singly linked list tanpa tail pointer; tail pointer dapat mengubah append menjadi O(1).
+- Stack dan Queue: operasi utama berlaku pada TOP atau ujung antrean, bukan penyisipan arbitrer.
+- Binary Search Tree: average O(log n) diasumsikan pohon relatif seimbang; worst case dapat menjadi O(n).
+- Graph: biaya operasi bergantung pada adjacency list/matrix serta apakah pencarian duplikasi dilakukan.
+
+Add berarti menambahkan elemen pada titik masuk alami struktur, sedangkan Insert berarti menempatkan elemen pada posisi tertentu atau mengikuti aturan pengurutan. Karena itu, tidak semua struktur memiliki Insert arbitrer sebagai operasi native.
+
+---
+
 ## Prasyarat & Apa yang Perlu Diinstal
 
 Pastikan perangkat Anda sudah terinstal:
