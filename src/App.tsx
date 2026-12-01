@@ -5,6 +5,7 @@ import { LearningDeck } from './components/LearningDeck';
 import { SimulationStage } from './components/SimulationStage';
 import { StructureSelectorGrid } from './components/StructureSelectorGrid';
 import { ToastContainer } from './components/ToastContainer';
+import { StructureComparison } from './components/StructureComparison';
 import { TopBar } from './components/TopBar';
 import { CURRICULUM, TOPIC_ORDER } from './data/curriculum';
 import {
@@ -179,6 +180,7 @@ export default function App() {
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
   const [playbackSpeed, setPlaybackSpeed] = useState<number>(1);
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState<boolean>(false);
+  const [activeView, setActiveView] = useState<'learning' | 'comparison'>('learning');
 
   // Notifications & Web Notification API
   const [toasts, setToasts] = useState<NotificationItem[]>([]);
@@ -298,6 +300,7 @@ export default function App() {
   }, [isPlaying, stepIndex, steps.length, playbackSpeed]);
 
   const handleSelectStructure = (id: DataStructureId) => {
+    setActiveView('learning');
     runIdRef.current += 1;
     notifiedStepRef.current = '';
     setIsPlaying(false);
@@ -517,6 +520,7 @@ export default function App() {
         language={language}
         themeMode={themeMode}
         activeStructure={activeStructure}
+        activeView={activeView}
         elementCount={elementCount}
         activeComplexity={currentStep.activeComplexity}
         quizScores={quizScores}
@@ -526,6 +530,7 @@ export default function App() {
         isOpenMobile={mobileSidebarOpen}
         onCloseMobile={() => setMobileSidebarOpen(false)}
         onSelectStructure={handleSelectStructure}
+        onSelectView={setActiveView}
         onChangeLanguage={setLanguage}
         onChangeTheme={setThemeMode}
         onToggleBrowserNotifications={handleToggleBrowserNotifications}
@@ -541,6 +546,10 @@ export default function App() {
         />
 
         <main className="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-8 pb-16">
+          {activeView === 'comparison' ? (
+            <StructureComparison language={language} />
+          ) : (
+            <>
           <HeroSection
             language={language}
             activeStructure={activeStructure}
@@ -583,6 +592,8 @@ export default function App() {
             onSelectQuizAnswer={handleSelectQuizAnswer}
             onResetTopicQuiz={handleResetTopicQuiz}
           />
+            </>
+          )}
         </main>
 
         {/* Quiet Footer */}
