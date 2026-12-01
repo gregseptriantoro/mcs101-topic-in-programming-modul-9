@@ -13,7 +13,7 @@ export function StructureComparison({ language }: Props) {
   const rows = COMPARISONS[operation];
 
   return (
-    <main className="comparison-page flex-1 max-w-6xl w-full mx-auto px-4 sm:px-8 pb-16 pt-8">
+    <div className="comparison-page flex-1 max-w-6xl w-full mx-auto px-4 sm:px-8 pb-16 pt-8">
       <div className="mb-8">
         <div className="inline-flex items-center gap-2 rounded-full border border-lime-600/20 dark:border-lime-300/20 bg-lime-50 dark:bg-lime-300/[0.07] px-3 py-1.5 text-[10px] font-bold tracking-[0.16em] text-lime-800 dark:text-lime-200">
           <ArrowDownUp className="w-3.5 h-3.5" />
@@ -134,6 +134,6 @@ export function StructureComparison({ language }: Props) {
           {language === 'id' ? 'Kembali ke pembelajaran' : 'Back to learning'} <ArrowRight className="w-3.5 h-3.5" />
         </span>
       </div>
-    </main>
+    </div>
   );
 }
