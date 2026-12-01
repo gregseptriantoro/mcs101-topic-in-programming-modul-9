@@ -90,11 +90,11 @@ File `vite.config.ts` juga sudah dikonfigurasi dengan `base: './'` sehingga file
    git add .
    git commit -m "Initial commit: StructLab interactive data structures platform"
    git branch -M main
-   git remote add origin https://github.com/USERNAME/NAMA-REPO.git
+   git remote add origin https://github.com/gregseptriantoro/mcs101-topic-in-programming-modul-9.git
    git push -u origin main
    ```
 
-2. **Tambahkan workflow deploy** pada file `.github/workflows/deploy.yml` di repository Anda:
+2. **Workflow deploy otomatis** sudah tersedia pada file `.github/workflows/deploy.yml`:
    ```yaml
    name: Deploy to GitHub Pages
 
@@ -122,9 +122,13 @@ File `vite.config.ts` juga sudah dikonfigurasi dengan `base: './'` sehingga file
            uses: actions/setup-node@v4
            with:
              node-version: "20"
-             cache: "npm"
          - name: Install dependencies
-           run: npm ci
+           run: |
+             if [ -f package-lock.json ]; then
+               npm ci
+             else
+               npm install
+             fi
          - name: Build
            run: npm run build
          - name: Upload artifact
@@ -147,7 +151,7 @@ File `vite.config.ts` juga sudah dikonfigurasi dengan `base: './'` sehingga file
 3. **Aktifkan GitHub Pages di Pengaturan Repository**:
    - Buka repository Anda di GitHub → masuk ke menu **Settings** → **Pages**.
    - Pada bagian **Build and deployment → Source**, pilih **GitHub Actions**.
-   - Setiap kali Anda melakukan `git push` ke branch `main`, GitHub akan otomatis mem-build folder `dist/` dan menayangkan website Anda di `https://USERNAME.github.io/NAMA-REPO/`.
+   - Setelah push ke branch `main`, situs akan otomatis online di `https://gregseptriantoro.github.io/mcs101-topic-in-programming-modul-9/`.
 
 > **Catatan tentang Web Notification API di GitHub Pages:** GitHub Pages secara otomatis menyediakan HTTPS (`https://*.github.io`), sehingga fitur notifikasi push browser (*Web Notification API*) dapat langsung berfungsi penuh saat pengguna memberikan izin notifikasi.
 
