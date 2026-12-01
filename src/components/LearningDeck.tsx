@@ -1,5 +1,6 @@
 import { Check, HelpCircle, X } from 'lucide-react';
 import { CURRICULUM } from '../data/curriculum';
+import { STRUCTURE_INSIGHTS } from '../data/structureInsights';
 import { DataStructureId, Language, SimulationStep } from '../types/simulation';
 
 interface Props {
@@ -20,6 +21,7 @@ export function LearningDeck({
   onResetTopicQuiz,
 }: Props) {
   const topic = CURRICULUM[activeStructure];
+  const insight = STRUCTURE_INSIGHTS[activeStructure];
 
   const correctCount = topic.quizzes.filter(
     (q) => selectedAnswers[q.id] === q.correctIndex
@@ -30,6 +32,70 @@ export function LearningDeck({
 
   return (
     <div className="space-y-10 py-6">
+      {/* WHY this structure matters */}
+      <section id="why-it-matters" className="space-y-4">
+        <div>
+          <p className="text-[10px] font-bold tracking-[0.18em] text-lime-700 dark:text-lime-300">
+            {language === 'id' ? 'KONSEP & PENERAPAN' : 'CONCEPTS & APPLICATION'}
+          </p>
+          <h3 className="mt-2 font-display text-2xl font-bold text-slate-900 dark:text-white">
+            {language === 'id' ? `Mengapa ${topic.name.id} diperlukan?` : `Why do we need ${topic.name.en}?`}
+          </h3>
+        </div>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <article className="rounded-2xl border border-lime-600/20 dark:border-lime-300/20 bg-lime-50/70 dark:bg-[#141B11] p-5 sm:p-6">
+            <div className="text-xs font-semibold uppercase tracking-wider text-lime-800 dark:text-lime-300">
+              {language === 'id' ? 'Apa itu?' : 'What is it?'}
+            </div>
+            <p className="mt-2 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+              {insight.overview[language]}
+            </p>
+            <div className="mt-5 pt-4 border-t border-lime-700/10 dark:border-lime-200/10">
+              <div className="text-xs font-semibold uppercase tracking-wider text-lime-800 dark:text-lime-300">
+                {language === 'id' ? 'WHY — Mengapa dibutuhkan?' : 'WHY — Why does it matter?'}
+              </div>
+              <p className="mt-2 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+                {insight.why[language]}
+              </p>
+            </div>
+          </article>
+          <article className="rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#11151B] p-5 sm:p-6">
+            <div className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              {language === 'id' ? 'Kapan digunakan?' : 'When should it be used?'}
+            </div>
+            <ul className="mt-3 space-y-2.5">
+              {insight.whenToUse[language].map((item) => (
+                <li key={item} className="flex items-start gap-2 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-lime-600 dark:bg-lime-300" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </article>
+          <article className="rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#11151B] p-5 sm:p-6">
+            <div className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              {language === 'id' ? 'Contoh penerapan' : 'Real-world examples'}
+            </div>
+            <ul className="mt-3 space-y-2.5">
+              {insight.examples[language].map((item) => (
+                <li key={item} className="flex items-start gap-2 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-slate-400 dark:bg-slate-500" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </article>
+          <article className="rounded-2xl border border-amber-300/50 dark:border-amber-200/10 bg-amber-50/70 dark:bg-amber-300/[0.04] p-5 sm:p-6">
+            <div className="text-xs font-semibold uppercase tracking-wider text-amber-800 dark:text-amber-200">
+              {language === 'id' ? 'Trade-off / Hal yang perlu dipertimbangkan' : 'Trade-offs / What to consider'}
+            </div>
+            <p className="mt-3 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+              {insight.tradeoff[language]}
+            </p>
+          </article>
+        </div>
+      </section>
+
       {/* Section 1: Synchronized Pseudocode + Big-O Complexity Matrix */}
       <section id="pembelajaran" className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
         {/* Left: Synchronized Pseudocode */}
